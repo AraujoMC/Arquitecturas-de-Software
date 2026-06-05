@@ -9,6 +9,7 @@ import com.aprendizagem.domain.port.in.ProdutoUseCase;
 import com.aprendizagem.domain.port.out.ProdutoRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 public class ProdutoService implements ProdutoUseCase {
@@ -20,6 +21,7 @@ public class ProdutoService implements ProdutoUseCase {
     }
 
     @Override
+    @Transactional
     public Produto criarProduto(String nome, String descricao, BigDecimal preco, int quantidade) {
         Produto produto = new Produto(null, nome, descricao, preco, quantidade);
         return repository.salvar(produto);
@@ -37,6 +39,7 @@ public class ProdutoService implements ProdutoUseCase {
     }
 
     @Override
+    @Transactional
     public Produto atualizarPreco(Long id, BigDecimal novoPreco) {
         Produto produto = buscarPorId(id);
         produto.atualizarPreco(novoPreco);
@@ -44,6 +47,7 @@ public class ProdutoService implements ProdutoUseCase {
     }
 
     @Override
+    @Transactional
     public void apagarProduto(Long id) {
         if (!repository.existePorId(id)){
             throw new ProdutoNotFoundException(id);

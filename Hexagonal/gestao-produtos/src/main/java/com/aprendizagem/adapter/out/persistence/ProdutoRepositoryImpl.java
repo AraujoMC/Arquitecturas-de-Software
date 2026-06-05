@@ -1,16 +1,16 @@
 package com.aprendizagem.adapter.out.persistence;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.aprendizagem.adapter.out.persistence.mapper.ProdutoEntityMapper;
 import com.aprendizagem.domain.model.Produto;
 import com.aprendizagem.domain.port.out.ProdutoRepository;
 
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 
-import java.util.Optional;
-
+@ApplicationScoped
 public class ProdutoRepositoryImpl implements ProdutoRepository{
     
     private final EntityManager em;
@@ -22,7 +22,6 @@ public class ProdutoRepositoryImpl implements ProdutoRepository{
     }
 
     @Override
-    @Transactional
     public Produto salvar(Produto produto){
         ProdutoEntity entity = mapper.toEntity(produto);
         if (entity.getId() == null){
@@ -49,7 +48,6 @@ public class ProdutoRepositoryImpl implements ProdutoRepository{
     }
 
     @Override
-    @Transactional
     public void apagar(Long id){
         ProdutoEntity entity = em.find(ProdutoEntity.class, id);
         if (entity != null){
